@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImmutableType Stacks</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-container">
+          <svg class="typewriter-icon" width="24" height="24" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="35" width="100" height="35" rx="3" fill="currentColor"/>
+            <rect x="15" y="30" width="90" height="8" rx="2" fill="currentColor"/>
+            <rect x="20" y="15" width="80" height="12" rx="3" fill="currentColor"/>
+            <rect x="25" y="8" width="70" height="6" rx="2" fill="currentColor"/>
+            <rect x="8" y="70" width="104" height="12" rx="6" fill="currentColor"/>
+            <circle cx="95" cy="20" r="8" fill="currentColor"/>
+            <rect x="92" y="12" width="6" height="16" fill="currentColor"/>
+            <!-- Keys -->
+            <rect x="25" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="32" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="39" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="46" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="53" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="60" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="67" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="74" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="81" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="88" y="40" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="27" y="47" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="34" y="47" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="41" y="47" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="48" y="47" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="55" y="47" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="62" y="47" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="69" y="47" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="76" y="47" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="83" y="47" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="30" y="54" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="37" y="54" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="44" y="54" width="4" height="4" rx="0.5" fill="white"/>
+            <rect x="51" y="54" width="25" height="4" rx="0.5" fill="white"/>
+            <rect x="79" y="54" width="4" height="4" rx="0.5" fill="white"/>
+          </svg>
+          <h1>ImmutableType Stacks</h1>
+        </div>
+        <p class="tagline">Smart Bookmarking</p>
+      </div>
+      <span id="header-badge" class="header-badge">0</span>
+    </header>
+
+    <div class="main-content">
+      <section class="save-section">
+        <h2 class="save-title">Add to your Stack</h2>
+        <div id="page-preview" class="page-preview-card">
+          <div class="preview-favicon">
+            <img id="page-favicon" src="" alt="" class="favicon">
+          </div>
+          <div class="preview-content">
+            <h3 id="page-title" class="preview-title">Loading...</h3>
+            <p id="page-domain" class="preview-domain">Loading...</p>
+          </div>
+        </div>
+        
+        <button id="save-btn" class="btn btn-primary">
+          <span class="btn-text">Stack It</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+        
+        <div id="save-feedback" class="feedback hidden"></div>
+      </section>
+
+      <section class="queue-section">
+        <div class="section-header">
+          <h2 class="section-title">Your Stack</h2>
+          <span id="history-count" class="count-badge">0</span>
+        </div>
+        
+        <div id="history-list" class="article-grid">
+          <div class="empty-state">
+            <div class="empty-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+              </svg>
+            </div>
+            <p class="empty-title">Your stack is empty</p>
+            <p class="empty-subtitle">Start saving pages, social posts, PDFs, and links you want to keep</p>
+          </div>
+        </div>
+        
+        <div class="queue-actions">
+          <button id="clear-queue-btn" class="btn btn-secondary btn-small">
+            Clear Stack
+          </button>
+          <button id="export-queue-btn" class="btn btn-secondary btn-small">
+            Copy Stack
+          </button>
+        </div>
+      </section>
+      
+
+      <div class="bottom-attribution">
+        <p>Brought to you by ImmutableType</p>
+        <button id="visit-site-btn" class="btn btn-link">
+          Visit ImmutableType
+        </button>
+      </div>
+
+      <div class="local-storage-info">
+        <p>Your stack is stored locally in Chrome.</p>
+        <p>Smart bookmarking without accounts.</p>
+      </div>
+    </div>
+
+    <div id="status-message" class="status hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Build artifacts
+*.zip
+*.crx
+*.pem
+
+# macOS system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# IDE files
+.vscode/
+*.swp
+*.swo
+
+# Node modules (if added later)
+node_modules/
+package-lock.json
